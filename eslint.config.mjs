@@ -21,7 +21,12 @@ const typeCheckedWithProject = tseslint.configs.recommendedTypeChecked.map((conf
 
 export default [
   {
-    ignores: ['build/**', 'node_modules/**', '.vitest-coverage/**', 'eslint.config.mjs'],
+    ignores: [
+      'build/**',
+      'node_modules/**',
+      '.vitest-coverage/**',
+      'eslint.config.mjs',
+    ],
   },
   js.configs.recommended,
   ...typeCheckedWithProject,
@@ -49,6 +54,7 @@ export default [
       // Tests often use async callbacks without awaits, loose assertions, and string patterns.
       '@typescript-eslint/require-await': 'off',
       '@typescript-eslint/no-unnecessary-type-assertion': 'off',
+      '@typescript-eslint/unbound-method': 'off',
       'no-useless-escape': 'off',
     },
   },

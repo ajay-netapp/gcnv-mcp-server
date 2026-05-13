@@ -85,6 +85,12 @@ export const createStoragePoolTool: ToolConfig = {
       .describe(
         'Storage pool type (StoragePoolType). UNIFIED and UNIFIED_LARGE_CAPACITY are only available for FLEX service level.'
       ),
+    mode: z
+      .union([z.enum(['DEFAULT', 'ONTAP']), z.enum(['default', 'ontap'])])
+      .optional()
+      .describe(
+        'Mode of the storage pool. DEFAULT for standard pools, ONTAP for ONTAP expert mode pools.'
+      ),
   },
   outputSchema: {
     name: z.string().describe('The name of the created storage pool'),
@@ -129,7 +135,7 @@ export const getStoragePoolTool: ToolConfig = {
     volumeCapacityGib: z.number().describe('The total volume capacity in GiB'),
     volumecount: z.number().describe('The number of volumes in the storage pool'),
     state: z.string().describe('The current state of the storage pool'),
-    createTime: z.date().describe('The timestamp when the storage pool was created'),
+    createTime: z.string().describe('The timestamp when the storage pool was created'),
     description: z.string().optional().describe('The description of the storage pool'),
     labels: z.record(z.string()).optional().describe('Labels applied to the storage pool'),
     network: z.string().optional().describe('The VPC network used by the storage pool'),
@@ -157,6 +163,7 @@ export const getStoragePoolTool: ToolConfig = {
       .union([z.string(), z.number()])
       .optional()
       .describe('Storage pool type (StoragePoolType)'),
+    mode: z.string().optional().describe('Mode of the storage pool (DEFAULT or ONTAP)'),
     zone: z.string().optional().describe('Zone for the storage pool'),
     replicaZone: z.string().optional().describe('Replica zone for the storage pool'),
   },
@@ -174,7 +181,14 @@ export const listStoragePoolsTool: ToolConfig = {
       .string()
       .optional()
       .describe('The location to list storage pools from; omit or use "-" for all locations'),
-    filter: z.string().optional().describe('Filter expression for filtering results'),
+    filter: z
+      .string()
+      .optional()
+      .describe(
+        'Optional AIP-160 filter. Format: field=value with string values in double quotes. ' +
+          'ONTAP pools: mode then ONTAP in quotes. Standard pools: mode then DEFAULT in quotes. ' +
+          'By state: state then READY in quotes. Combine multiple conditions with AND.'
+      ),
     pageSize: z.number().optional().describe('The maximum number of storage pools to return'),
     pageToken: z.string().optional().describe('Page token from a previous list request'),
   },
@@ -189,7 +203,7 @@ export const listStoragePoolsTool: ToolConfig = {
           volumeCapacityGib: z.number().describe('The total volume capacity in GiB'),
           volumecount: z.number().describe('The number of volumes in the storage pool'),
           state: z.string().describe('The current state of the storage pool'),
-          createTime: z.date().describe('The timestamp when the storage pool was created'),
+          createTime: z.string().describe('The timestamp when the storage pool was created'),
           description: z.string().optional().describe('The description of the storage pool'),
           labels: z.record(z.string()).optional().describe('Labels applied to the storage pool'),
           network: z.string().optional().describe('The VPC network used by the storage pool'),
@@ -223,6 +237,7 @@ export const listStoragePoolsTool: ToolConfig = {
             .union([z.string(), z.number()])
             .optional()
             .describe('Storage pool type (StoragePoolType)'),
+          mode: z.string().optional().describe('Mode of the storage pool (DEFAULT or ONTAP)'),
           zone: z.string().optional().describe('Zone for the storage pool'),
           replicaZone: z.string().optional().describe('Replica zone for the storage pool'),
         })

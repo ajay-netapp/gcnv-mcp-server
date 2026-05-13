@@ -13,6 +13,7 @@ describe('storage-pool-tools', () => {
         storagePoolId: 'sp1',
         capacityGib: 100,
         serviceLevel: 'FLEX',
+        mode: 'DEFAULT',
       })
     ).not.toThrow();
 
@@ -23,6 +24,7 @@ describe('storage-pool-tools', () => {
         storagePoolId: 'sp1',
         capacityGib: 100,
         serviceLevel: 'flex',
+        mode: 'ONTAP',
       })
     ).not.toThrow();
   });
@@ -38,6 +40,7 @@ describe('storage-pool-tools', () => {
         capacityGib: 100,
         serviceLevel: 'FLEX',
         totalThroughputMibps: 512,
+        mode: 'DEFAULT',
       })
     ).not.toThrow();
   });
@@ -53,6 +56,7 @@ describe('storage-pool-tools', () => {
         capacityGib: 100,
         serviceLevel: 'FLEX',
         storagePoolType: 'UNIFIED_LARGE_CAPACITY',
+        mode: 'ONTAP',
       })
     ).not.toThrow();
 
@@ -64,6 +68,7 @@ describe('storage-pool-tools', () => {
         capacityGib: 100,
         serviceLevel: 'standard',
         storagePoolType: 'FILE',
+        mode: 'DEFAULT',
       })
     ).not.toThrow();
   });

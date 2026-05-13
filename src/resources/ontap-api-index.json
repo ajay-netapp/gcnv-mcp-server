@@ -1,0 +1,3592 @@
+{
+  "version": "1.1",
+  "note": "Auto-generated from ONTAP API definitions. Use ontap_discover to search. Use ontap_execute to call.",
+  "synonyms": {
+    "smb": ["cifs_share", "cifs_service"],
+    "cifs": ["cifs_share", "cifs_service"],
+    "nfs": ["export_policy"],
+    "protect": ["snapshot", "snapmirror", "snapshot_policy"],
+    "data protection": ["snapmirror", "snapshot"],
+    "backup": ["snapshot", "snapshot_policy"],
+    "replication": ["snapmirror", "snapmirror_policy"],
+    "mirror": ["snapmirror", "snapmirror_policy"],
+    "dr": ["snapmirror"],
+    "worm": ["snaplock", "litigation"],
+    "regulatory": ["snaplock", "litigation"],
+    "compliance": ["snaplock", "litigation"],
+    "block storage": ["lun", "igroup"],
+    "iscsi": ["lun", "igroup"],
+    "san": ["lun", "igroup"],
+    "fc": ["lun", "igroup"],
+    "host mapping": ["igroup"],
+    "lun map": ["igroup"],
+    "peer": ["cluster_peer", "svm_peer", "svm_peer_permission"],
+    "peering": ["cluster_peer", "svm_peer"],
+    "svm peer": ["svm_peer", "svm_peer_permission"],
+    "intercluster": ["cluster_peer", "ip_interface"],
+    "cross-cluster": ["cluster_peer", "snapmirror"],
+    "snap": ["snapshot", "snapshot_policy", "snaplock", "snapmirror"],
+    "retention": ["ebr_policy", "ebr_operation", "snaplock", "snapshot_policy"],
+    "ebr": ["ebr_policy", "ebr_operation"],
+    "event retention": ["ebr_policy", "ebr_operation"],
+    "vol": ["volume"],
+    "provision": ["volume", "lun"],
+    "cli": ["private_cli"],
+    "command line": ["private_cli"],
+    "dns": ["name_services_dns"],
+    "name service": ["name_services_dns", "name_services_ldap", "name_services_nis"],
+    "resolver": ["name_services_dns"],
+    "ldap": ["name_services_ldap", "cifs_service"],
+    "nis": ["name_services_nis"],
+    "unix user": ["name_services_unix_users"],
+    "unix group": ["name_services_unix_groups"],
+    "name mapping": ["name_services_name_mappings"],
+    "identity mapping": ["name_services_name_mappings"],
+    "hosts file": ["name_services_local_hosts"]
+  },
+  "categories": [
+    {
+      "resource": "cifs_service",
+      "keywords": [
+        "SMB service",
+        "CIFS server",
+        "Active Directory",
+        "AD join",
+        "workgroup",
+        "windows server",
+        "domain join",
+        "AD domain",
+        "LDAP"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "cifs_share",
+      "keywords": [
+        "SMB share",
+        "Windows share",
+        "CIFS",
+        "file share",
+        "SMB",
+        "windows file",
+        "network share",
+        "shared folder",
+        "access control",
+        "ACL"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "cluster",
+      "keywords": [
+        "cluster identity",
+        "cluster name",
+        "cluster UUID",
+        "ONTAP version",
+        "system info",
+        "platform"
+      ],
+      "count": 1
+    },
+    {
+      "resource": "cluster_peer",
+      "keywords": [
+        "cluster peering",
+        "remote cluster",
+        "intercluster",
+        "SnapMirror prerequisite",
+        "cross-cluster",
+        "trust relationship",
+        "partner cluster"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "ebr_operation",
+      "keywords": [
+        "EBR apply",
+        "retention operation",
+        "event retention apply",
+        "trigger retention"
+      ],
+      "count": 4
+    },
+    {
+      "resource": "ebr_policy",
+      "keywords": [
+        "event based retention",
+        "EBR",
+        "retention policy",
+        "auto retain",
+        "event trigger",
+        "retain on event"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "count": 10
+    },
+    {
+      "resource": "flexcache",
+      "keywords": [
+        "cache",
+        "read acceleration",
+        "hot data",
+        "remote cache",
+        "caching volume",
+        "origin volume",
+        "low latency read"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "igroup",
+      "keywords": [
+        "initiator group",
+        "LUN mapping",
+        "SAN host",
+        "IQN",
+        "WWPN",
+        "host access",
+        "iscsi initiator",
+        "fibre channel initiator",
+        "host map",
+        "LUN mask"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "ip_interface",
+      "keywords": [
+        "network interface",
+        "IP address",
+        "LIF",
+        "data LIF",
+        "network endpoint",
+        "management LIF",
+        "intercluster LIF",
+        "subnet"
+      ],
+      "count": 2
+    },
+    {
+      "resource": "job",
+      "keywords": [
+        "async job",
+        "operation status",
+        "poll",
+        "background job",
+        "progress",
+        "running",
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "count": 2
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "count": 8
+    },
+    {
+      "resource": "lun",
+      "keywords": [
+        "logical unit",
+        "block storage",
+        "san",
+        "iscsi",
+        "fibre channel",
+        "FC",
+        "block device",
+        "block volume",
+        "disk image",
+        "mapped",
+        "serial number"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "name_services_dns",
+      "keywords": [
+        "DNS server",
+        "DNS configuration",
+        "domain",
+        "resolver",
+        "name resolution",
+        "SVM DNS",
+        "DNS servers"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "name_services_ldap",
+      "keywords": [
+        "LDAP client",
+        "directory service",
+        "bind DN",
+        "base DN",
+        "LDAP server",
+        "LDAP configuration"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "name_services_local_hosts",
+      "keywords": ["hosts file", "static host", "hostname resolution", "local host entry"],
+      "count": 5
+    },
+    {
+      "resource": "name_services_name_mappings",
+      "keywords": [
+        "name mapping",
+        "identity mapping",
+        "UNIX to Windows",
+        "Windows to UNIX",
+        "user mapping"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "name_services_nis",
+      "keywords": ["NIS", "yellow pages", "NIS domain", "NIS server"],
+      "count": 5
+    },
+    {
+      "resource": "name_services_unix_groups",
+      "keywords": ["local unix group", "GID", "group membership"],
+      "count": 5
+    },
+    {
+      "resource": "name_services_unix_users",
+      "keywords": ["local unix user", "UID", "passwd", "unix account"],
+      "count": 5
+    },
+    {
+      "resource": "private_cli",
+      "keywords": [
+        "CLI command",
+        "ONTAP shell",
+        "diag",
+        "diagnostic",
+        "console",
+        "privilege",
+        "system shell"
+      ],
+      "count": 1
+    },
+    {
+      "resource": "qos_policy",
+      "keywords": [
+        "quality of service",
+        "throughput",
+        "IOPS",
+        "bandwidth",
+        "rate limit",
+        "performance",
+        "throttle",
+        "latency",
+        "SLA",
+        "service level",
+        "max throughput",
+        "min throughput"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "qtree",
+      "keywords": ["directory quota", "subdirectory", "security style", "unix permissions"],
+      "count": 5
+    },
+    {
+      "resource": "quota_rule",
+      "keywords": [
+        "disk quota",
+        "space limit",
+        "file limit",
+        "usage limit",
+        "hard limit",
+        "soft limit",
+        "user quota",
+        "group quota",
+        "tree quota"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "schedule",
+      "keywords": [
+        "cron",
+        "interval",
+        "recurring",
+        "timer",
+        "periodic",
+        "frequency",
+        "automation",
+        "time-based"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "snaplock",
+      "keywords": [
+        "WORM",
+        "compliance",
+        "immutable",
+        "retention",
+        "tamper proof",
+        "write once read many",
+        "regulatory",
+        "compliance clock",
+        "enterprise lock",
+        "archive"
+      ],
+      "count": 3
+    },
+    {
+      "resource": "snapmirror",
+      "keywords": [
+        "replication",
+        "mirror",
+        "disaster recovery",
+        "DR",
+        "replicate",
+        "data protection",
+        "DP",
+        "async mirror",
+        "cross-region",
+        "failover",
+        "resync",
+        "transfer",
+        "vault",
+        "baseline"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "snapmirror_policy",
+      "keywords": [
+        "replication policy",
+        "mirror policy",
+        "transfer schedule",
+        "async policy",
+        "sync policy",
+        "continuous policy",
+        "RPO"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "snapshot",
+      "keywords": [
+        "point in time",
+        "restore",
+        "rollback",
+        "recovery point",
+        "backup copy",
+        "snap",
+        "clone source",
+        "revert"
+      ],
+      "count": 4
+    },
+    {
+      "resource": "snapshot_policy",
+      "keywords": [
+        "snapshot schedule",
+        "automated snapshot",
+        "scheduled backup",
+        "retention policy",
+        "auto snap",
+        "copies",
+        "daily",
+        "hourly",
+        "weekly"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "svm",
+      "keywords": [
+        "storage virtual machine",
+        "vserver",
+        "data SVM",
+        "tenant",
+        "namespace",
+        "aggregate"
+      ],
+      "count": 1
+    },
+    {
+      "resource": "svm_peer",
+      "keywords": [
+        "SVM peering",
+        "vserver peer",
+        "SnapMirror prerequisite",
+        "cross-SVM",
+        "cross-vserver",
+        "SVM relationship"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "svm_peer_permission",
+      "keywords": [
+        "SVM peer permission",
+        "peer authorization",
+        "SnapMirror prerequisite",
+        "peer auth",
+        "authorize peering"
+      ],
+      "count": 5
+    },
+    {
+      "resource": "volume",
+      "keywords": [
+        "flexvol",
+        "nas",
+        "san",
+        "disk",
+        "capacity",
+        "resize",
+        "grow",
+        "shrink",
+        "data store",
+        "provision",
+        "junction path",
+        "mount",
+        "tiering",
+        "efficiency",
+        "dedup",
+        "compression"
+      ],
+      "count": 5
+    }
+  ],
+  "endpoints": [
+    {
+      "resource": "cluster",
+      "keywords": [
+        "cluster identity",
+        "cluster name",
+        "cluster UUID",
+        "ONTAP version",
+        "system info",
+        "platform"
+      ],
+      "method": "GET",
+      "path": "/api/cluster",
+      "pathParams": [],
+      "description": "Get cluster identity: name, UUID, version, location, contact. Required before cross-cluster SnapMirror setup — call on both source and destination pools to obtain cluster names/UUIDs.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "job",
+      "keywords": [
+        "async job",
+        "operation status",
+        "poll",
+        "background job",
+        "progress",
+        "running",
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "method": "GET",
+      "path": "/api/cluster/jobs",
+      "pathParams": [],
+      "description": "List all async jobs.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "job",
+      "keywords": [
+        "async job",
+        "operation status",
+        "poll",
+        "background job",
+        "progress",
+        "running",
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "method": "GET",
+      "path": "/api/cluster/jobs/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a job by UUID. Poll until state is success or failure.",
+      "hint": "Poll until state is 'success' or 'failure'.",
+      "body": null
+    },
+    {
+      "resource": "cluster_peer",
+      "keywords": [
+        "cluster peering",
+        "remote cluster",
+        "intercluster",
+        "SnapMirror prerequisite",
+        "cross-cluster",
+        "trust relationship",
+        "partner cluster"
+      ],
+      "method": "GET",
+      "path": "/api/cluster/peers",
+      "pathParams": [],
+      "description": "List all cluster peer relationships.",
+      "hint": "Check existing peering before creating SnapMirror relationships.",
+      "body": null
+    },
+    {
+      "resource": "cluster_peer",
+      "keywords": [
+        "cluster peering",
+        "remote cluster",
+        "intercluster",
+        "SnapMirror prerequisite",
+        "cross-cluster",
+        "trust relationship",
+        "partner cluster"
+      ],
+      "method": "POST",
+      "path": "/api/cluster/peers",
+      "pathParams": [],
+      "description": "Create a cluster peer relationship. Required before SVM peering and SnapMirror.",
+      "hint": "Must be done on both source and destination clusters (pools). Use the remote cluster's intercluster IP addresses.",
+      "body": {
+        "remote": {
+          "ip_addresses": ["<remote-intercluster-ip>"]
+        },
+        "authentication": {
+          "passphrase": "<shared-passphrase>"
+        }
+      }
+    },
+    {
+      "resource": "cluster_peer",
+      "keywords": [
+        "cluster peering",
+        "remote cluster",
+        "intercluster",
+        "SnapMirror prerequisite",
+        "cross-cluster",
+        "trust relationship",
+        "partner cluster"
+      ],
+      "method": "GET",
+      "path": "/api/cluster/peers/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a cluster peer relationship by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "cluster_peer",
+      "keywords": [
+        "cluster peering",
+        "remote cluster",
+        "intercluster",
+        "SnapMirror prerequisite",
+        "cross-cluster",
+        "trust relationship",
+        "partner cluster"
+      ],
+      "method": "PATCH",
+      "path": "/api/cluster/peers/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a cluster peer relationship.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "cluster_peer",
+      "keywords": [
+        "cluster peering",
+        "remote cluster",
+        "intercluster",
+        "SnapMirror prerequisite",
+        "cross-cluster",
+        "trust relationship",
+        "partner cluster"
+      ],
+      "method": "DELETE",
+      "path": "/api/cluster/peers/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a cluster peer relationship.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "schedule",
+      "keywords": [
+        "cron",
+        "interval",
+        "recurring",
+        "timer",
+        "periodic",
+        "frequency",
+        "automation",
+        "time-based"
+      ],
+      "method": "GET",
+      "path": "/api/cluster/schedules",
+      "pathParams": [],
+      "description": "List all job schedules.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "schedule",
+      "keywords": [
+        "cron",
+        "interval",
+        "recurring",
+        "timer",
+        "periodic",
+        "frequency",
+        "automation",
+        "time-based"
+      ],
+      "method": "POST",
+      "path": "/api/cluster/schedules",
+      "pathParams": [],
+      "description": "Create a schedule. Body requires \"name\" and EITHER \"cron\" (object with minutes/hours/weekdays/months/days arrays) OR \"interval\" (ISO 8601 duration like \"PT1H\"), not both.",
+      "hint": "Provide EITHER 'cron' (object with minutes/hours/weekdays/months/days arrays) OR 'interval' (ISO 8601 duration like 'PT1H'), not both.",
+      "body": {
+        "name": "my_schedule",
+        "cron": {
+          "minutes": [0],
+          "hours": [0]
+        }
+      }
+    },
+    {
+      "resource": "schedule",
+      "keywords": [
+        "cron",
+        "interval",
+        "recurring",
+        "timer",
+        "periodic",
+        "frequency",
+        "automation",
+        "time-based"
+      ],
+      "method": "GET",
+      "path": "/api/cluster/schedules/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a schedule by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "schedule",
+      "keywords": [
+        "cron",
+        "interval",
+        "recurring",
+        "timer",
+        "periodic",
+        "frequency",
+        "automation",
+        "time-based"
+      ],
+      "method": "PATCH",
+      "path": "/api/cluster/schedules/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a schedule.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "schedule",
+      "keywords": [
+        "cron",
+        "interval",
+        "recurring",
+        "timer",
+        "periodic",
+        "frequency",
+        "automation",
+        "time-based"
+      ],
+      "method": "DELETE",
+      "path": "/api/cluster/schedules/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a schedule.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_dns",
+      "keywords": [
+        "DNS server",
+        "DNS configuration",
+        "domain",
+        "resolver",
+        "name resolution",
+        "SVM DNS",
+        "DNS servers"
+      ],
+      "method": "GET",
+      "path": "/api/name-services/dns",
+      "pathParams": [],
+      "description": "List DNS configurations for SVMs.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_dns",
+      "keywords": [
+        "DNS server",
+        "DNS configuration",
+        "domain",
+        "resolver",
+        "name resolution",
+        "SVM DNS",
+        "DNS servers"
+      ],
+      "method": "POST",
+      "path": "/api/name-services/dns",
+      "pathParams": [],
+      "description": "Create a DNS configuration for an SVM. Requires svm.uuid, domains, and servers.",
+      "hint": null,
+      "body": {
+        "svm": {
+          "uuid": "<svm-uuid>"
+        },
+        "domains": ["example.com"],
+        "servers": ["10.0.0.1"]
+      }
+    },
+    {
+      "resource": "name_services_dns",
+      "keywords": [
+        "DNS server",
+        "DNS configuration",
+        "domain",
+        "resolver",
+        "name resolution",
+        "SVM DNS",
+        "DNS servers"
+      ],
+      "method": "GET",
+      "path": "/api/name-services/dns/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Get DNS configuration for a specific SVM.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_dns",
+      "keywords": [
+        "DNS server",
+        "DNS configuration",
+        "domain",
+        "resolver",
+        "name resolution",
+        "SVM DNS",
+        "DNS servers"
+      ],
+      "method": "PATCH",
+      "path": "/api/name-services/dns/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Update DNS configuration for an SVM.",
+      "hint": null,
+      "body": {
+        "domains": ["example.com"],
+        "servers": ["10.0.0.1", "10.0.0.2"]
+      }
+    },
+    {
+      "resource": "name_services_dns",
+      "keywords": [
+        "DNS server",
+        "DNS configuration",
+        "domain",
+        "resolver",
+        "name resolution",
+        "SVM DNS",
+        "DNS servers"
+      ],
+      "method": "DELETE",
+      "path": "/api/name-services/dns/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Delete DNS configuration for an SVM.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_ldap",
+      "keywords": [
+        "LDAP client",
+        "directory service",
+        "bind DN",
+        "base DN",
+        "LDAP server",
+        "LDAP configuration"
+      ],
+      "method": "GET",
+      "path": "/api/name-services/ldap",
+      "pathParams": [],
+      "description": "List LDAP client configurations for SVMs.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_ldap",
+      "keywords": [
+        "LDAP client",
+        "directory service",
+        "bind DN",
+        "base DN",
+        "LDAP server",
+        "LDAP configuration"
+      ],
+      "method": "POST",
+      "path": "/api/name-services/ldap",
+      "pathParams": [],
+      "description": "Create an LDAP client configuration for an SVM. Requires svm.uuid, servers, and base_dn.",
+      "hint": null,
+      "body": {
+        "svm": {
+          "uuid": "<svm-uuid>"
+        },
+        "servers": ["10.0.0.1"],
+        "base_dn": "dc=example,dc=com"
+      }
+    },
+    {
+      "resource": "name_services_ldap",
+      "keywords": [
+        "LDAP client",
+        "directory service",
+        "bind DN",
+        "base DN",
+        "LDAP server",
+        "LDAP configuration"
+      ],
+      "method": "GET",
+      "path": "/api/name-services/ldap/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Get LDAP configuration for a specific SVM.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_ldap",
+      "keywords": [
+        "LDAP client",
+        "directory service",
+        "bind DN",
+        "base DN",
+        "LDAP server",
+        "LDAP configuration"
+      ],
+      "method": "PATCH",
+      "path": "/api/name-services/ldap/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Update LDAP configuration for an SVM.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "name_services_ldap",
+      "keywords": [
+        "LDAP client",
+        "directory service",
+        "bind DN",
+        "base DN",
+        "LDAP server",
+        "LDAP configuration"
+      ],
+      "method": "DELETE",
+      "path": "/api/name-services/ldap/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Delete LDAP configuration for an SVM.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_local_hosts",
+      "keywords": ["hosts file", "static host", "hostname resolution", "local host entry"],
+      "method": "GET",
+      "path": "/api/name-services/local-hosts",
+      "pathParams": [],
+      "description": "List local host entries (hosts file).",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_local_hosts",
+      "keywords": ["hosts file", "static host", "hostname resolution", "local host entry"],
+      "method": "POST",
+      "path": "/api/name-services/local-hosts",
+      "pathParams": [],
+      "description": "Create a local host entry. Requires owner.uuid, address, and hostname.",
+      "hint": null,
+      "body": {
+        "owner": {
+          "uuid": "<svm-uuid>"
+        },
+        "address": "10.0.0.1",
+        "hostname": "host1.example.com"
+      }
+    },
+    {
+      "resource": "name_services_local_hosts",
+      "keywords": ["hosts file", "static host", "hostname resolution", "local host entry"],
+      "method": "GET",
+      "path": "/api/name-services/local-hosts/{owner.uuid}/{address}",
+      "pathParams": ["owner.uuid", "address"],
+      "description": "Get a local host entry by SVM and address.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_local_hosts",
+      "keywords": ["hosts file", "static host", "hostname resolution", "local host entry"],
+      "method": "PATCH",
+      "path": "/api/name-services/local-hosts/{owner.uuid}/{address}",
+      "pathParams": ["owner.uuid", "address"],
+      "description": "Update a local host entry.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "name_services_local_hosts",
+      "keywords": ["hosts file", "static host", "hostname resolution", "local host entry"],
+      "method": "DELETE",
+      "path": "/api/name-services/local-hosts/{owner.uuid}/{address}",
+      "pathParams": ["owner.uuid", "address"],
+      "description": "Delete a local host entry.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_name_mappings",
+      "keywords": [
+        "name mapping",
+        "identity mapping",
+        "UNIX to Windows",
+        "Windows to UNIX",
+        "user mapping"
+      ],
+      "method": "GET",
+      "path": "/api/name-services/name-mappings",
+      "pathParams": [],
+      "description": "List name mapping rules (UNIX-to-Windows or Windows-to-UNIX).",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_name_mappings",
+      "keywords": [
+        "name mapping",
+        "identity mapping",
+        "UNIX to Windows",
+        "Windows to UNIX",
+        "user mapping"
+      ],
+      "method": "POST",
+      "path": "/api/name-services/name-mappings",
+      "pathParams": [],
+      "description": "Create a name mapping rule. Requires svm.uuid, direction (win_unix or unix_win), index, pattern, and replacement.",
+      "hint": null,
+      "body": {
+        "svm": {
+          "uuid": "<svm-uuid>"
+        },
+        "direction": "win_unix",
+        "index": 1,
+        "pattern": "DOMAIN\\\\(.+)",
+        "replacement": "\\1"
+      }
+    },
+    {
+      "resource": "name_services_name_mappings",
+      "keywords": [
+        "name mapping",
+        "identity mapping",
+        "UNIX to Windows",
+        "Windows to UNIX",
+        "user mapping"
+      ],
+      "method": "GET",
+      "path": "/api/name-services/name-mappings/{svm.uuid}/{direction}/{index}",
+      "pathParams": ["svm.uuid", "direction", "index"],
+      "description": "Get a specific name mapping rule.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_name_mappings",
+      "keywords": [
+        "name mapping",
+        "identity mapping",
+        "UNIX to Windows",
+        "Windows to UNIX",
+        "user mapping"
+      ],
+      "method": "PATCH",
+      "path": "/api/name-services/name-mappings/{svm.uuid}/{direction}/{index}",
+      "pathParams": ["svm.uuid", "direction", "index"],
+      "description": "Update a name mapping rule.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "name_services_name_mappings",
+      "keywords": [
+        "name mapping",
+        "identity mapping",
+        "UNIX to Windows",
+        "Windows to UNIX",
+        "user mapping"
+      ],
+      "method": "DELETE",
+      "path": "/api/name-services/name-mappings/{svm.uuid}/{direction}/{index}",
+      "pathParams": ["svm.uuid", "direction", "index"],
+      "description": "Delete a name mapping rule.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_nis",
+      "keywords": ["NIS", "yellow pages", "NIS domain", "NIS server"],
+      "method": "GET",
+      "path": "/api/name-services/nis",
+      "pathParams": [],
+      "description": "List NIS configurations for SVMs.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_nis",
+      "keywords": ["NIS", "yellow pages", "NIS domain", "NIS server"],
+      "method": "POST",
+      "path": "/api/name-services/nis",
+      "pathParams": [],
+      "description": "Create a NIS configuration for an SVM. Requires svm.uuid, domain, and servers.",
+      "hint": null,
+      "body": {
+        "svm": {
+          "uuid": "<svm-uuid>"
+        },
+        "domain": "example.com",
+        "servers": ["10.0.0.1"]
+      }
+    },
+    {
+      "resource": "name_services_nis",
+      "keywords": ["NIS", "yellow pages", "NIS domain", "NIS server"],
+      "method": "GET",
+      "path": "/api/name-services/nis/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Get NIS configuration for a specific SVM.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_nis",
+      "keywords": ["NIS", "yellow pages", "NIS domain", "NIS server"],
+      "method": "PATCH",
+      "path": "/api/name-services/nis/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Update NIS configuration for an SVM.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "name_services_nis",
+      "keywords": ["NIS", "yellow pages", "NIS domain", "NIS server"],
+      "method": "DELETE",
+      "path": "/api/name-services/nis/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Delete NIS configuration for an SVM.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_unix_groups",
+      "keywords": ["local unix group", "GID", "group membership"],
+      "method": "GET",
+      "path": "/api/name-services/unix-groups",
+      "pathParams": [],
+      "description": "List local UNIX groups.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_unix_groups",
+      "keywords": ["local unix group", "GID", "group membership"],
+      "method": "POST",
+      "path": "/api/name-services/unix-groups",
+      "pathParams": [],
+      "description": "Create a local UNIX group. Requires svm.uuid, name, and id (GID).",
+      "hint": null,
+      "body": {
+        "svm": {
+          "uuid": "<svm-uuid>"
+        },
+        "name": "group1",
+        "id": 1001
+      }
+    },
+    {
+      "resource": "name_services_unix_groups",
+      "keywords": ["local unix group", "GID", "group membership"],
+      "method": "GET",
+      "path": "/api/name-services/unix-groups/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Get a local UNIX group by SVM and name.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_unix_groups",
+      "keywords": ["local unix group", "GID", "group membership"],
+      "method": "PATCH",
+      "path": "/api/name-services/unix-groups/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Update a local UNIX group.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "name_services_unix_groups",
+      "keywords": ["local unix group", "GID", "group membership"],
+      "method": "DELETE",
+      "path": "/api/name-services/unix-groups/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Delete a local UNIX group.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_unix_users",
+      "keywords": ["local unix user", "UID", "passwd", "unix account"],
+      "method": "GET",
+      "path": "/api/name-services/unix-users",
+      "pathParams": [],
+      "description": "List local UNIX users.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_unix_users",
+      "keywords": ["local unix user", "UID", "passwd", "unix account"],
+      "method": "POST",
+      "path": "/api/name-services/unix-users",
+      "pathParams": [],
+      "description": "Create a local UNIX user. Requires svm.uuid, name, and id (UID).",
+      "hint": null,
+      "body": {
+        "svm": {
+          "uuid": "<svm-uuid>"
+        },
+        "name": "user1",
+        "id": 1001
+      }
+    },
+    {
+      "resource": "name_services_unix_users",
+      "keywords": ["local unix user", "UID", "passwd", "unix account"],
+      "method": "GET",
+      "path": "/api/name-services/unix-users/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Get a local UNIX user by SVM and name.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "name_services_unix_users",
+      "keywords": ["local unix user", "UID", "passwd", "unix account"],
+      "method": "PATCH",
+      "path": "/api/name-services/unix-users/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Update a local UNIX user.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "name_services_unix_users",
+      "keywords": ["local unix user", "UID", "passwd", "unix account"],
+      "method": "DELETE",
+      "path": "/api/name-services/unix-users/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Delete a local UNIX user.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ip_interface",
+      "keywords": [
+        "network interface",
+        "IP address",
+        "LIF",
+        "data LIF",
+        "network endpoint",
+        "management LIF",
+        "intercluster LIF",
+        "subnet"
+      ],
+      "method": "GET",
+      "path": "/api/network/ip/interfaces",
+      "pathParams": [],
+      "description": "List all IP interfaces (LIFs).",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ip_interface",
+      "keywords": [
+        "network interface",
+        "IP address",
+        "LIF",
+        "data LIF",
+        "network endpoint",
+        "management LIF",
+        "intercluster LIF",
+        "subnet"
+      ],
+      "method": "GET",
+      "path": "/api/network/ip/interfaces/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get an IP interface by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "private_cli",
+      "keywords": [
+        "CLI command",
+        "ONTAP shell",
+        "diag",
+        "diagnostic",
+        "console",
+        "privilege",
+        "system shell"
+      ],
+      "method": "POST",
+      "path": "/api/private/cli",
+      "pathParams": [],
+      "description": "Execute an ONTAP CLI command.",
+      "hint": "Commands are validated by the ONTAP proxy rule engine. Requires ontapModeAdmin or ontapModeRead permission.",
+      "body": {
+        "input": "volume show",
+        "privilege": "admin"
+      }
+    },
+    {
+      "resource": "cifs_service",
+      "keywords": [
+        "SMB service",
+        "CIFS server",
+        "Active Directory",
+        "AD join",
+        "workgroup",
+        "windows server",
+        "domain join",
+        "AD domain",
+        "LDAP"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/cifs/services",
+      "pathParams": [],
+      "description": "List all CIFS/SMB services.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "cifs_service",
+      "keywords": [
+        "SMB service",
+        "CIFS server",
+        "Active Directory",
+        "AD join",
+        "workgroup",
+        "windows server",
+        "domain join",
+        "AD domain",
+        "LDAP"
+      ],
+      "method": "POST",
+      "path": "/api/protocols/cifs/services",
+      "pathParams": [],
+      "description": "Create a CIFS/SMB service. For AD-joined: requires svm, name, ad_domain (with fqdn, user, password). For workgroup mode: requires svm, name, workgroup.",
+      "hint": "For AD-joined: requires svm, name, ad_domain.fqdn, ad_domain.user, ad_domain.password. For workgroup: requires svm, name, workgroup.",
+      "body": {
+        "svm": {
+          "name": "<svm>"
+        },
+        "name": "<cifs-server-name>",
+        "ad_domain": {
+          "fqdn": "<domain.com>",
+          "user": "<admin-user>",
+          "password": "<password>"
+        }
+      }
+    },
+    {
+      "resource": "cifs_service",
+      "keywords": [
+        "SMB service",
+        "CIFS server",
+        "Active Directory",
+        "AD join",
+        "workgroup",
+        "windows server",
+        "domain join",
+        "AD domain",
+        "LDAP"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/cifs/services/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Get a CIFS service by SVM UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "cifs_service",
+      "keywords": [
+        "SMB service",
+        "CIFS server",
+        "Active Directory",
+        "AD join",
+        "workgroup",
+        "windows server",
+        "domain join",
+        "AD domain",
+        "LDAP"
+      ],
+      "method": "PATCH",
+      "path": "/api/protocols/cifs/services/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Update a CIFS service.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "cifs_service",
+      "keywords": [
+        "SMB service",
+        "CIFS server",
+        "Active Directory",
+        "AD join",
+        "workgroup",
+        "windows server",
+        "domain join",
+        "AD domain",
+        "LDAP"
+      ],
+      "method": "DELETE",
+      "path": "/api/protocols/cifs/services/{svm.uuid}",
+      "pathParams": ["svm.uuid"],
+      "description": "Delete a CIFS service.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "cifs_share",
+      "keywords": [
+        "SMB share",
+        "Windows share",
+        "CIFS",
+        "file share",
+        "SMB",
+        "windows file",
+        "network share",
+        "shared folder",
+        "access control",
+        "ACL"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/cifs/shares",
+      "pathParams": [],
+      "description": "List all CIFS/SMB shares.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "cifs_share",
+      "keywords": [
+        "SMB share",
+        "Windows share",
+        "CIFS",
+        "file share",
+        "SMB",
+        "windows file",
+        "network share",
+        "shared folder",
+        "access control",
+        "ACL"
+      ],
+      "method": "POST",
+      "path": "/api/protocols/cifs/shares",
+      "pathParams": [],
+      "description": "Create a CIFS/SMB share.",
+      "hint": null,
+      "body": {
+        "name": "share1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "path": "/<vol>"
+      }
+    },
+    {
+      "resource": "cifs_share",
+      "keywords": [
+        "SMB share",
+        "Windows share",
+        "CIFS",
+        "file share",
+        "SMB",
+        "windows file",
+        "network share",
+        "shared folder",
+        "access control",
+        "ACL"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/cifs/shares/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Get a CIFS share by SVM UUID and name.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "cifs_share",
+      "keywords": [
+        "SMB share",
+        "Windows share",
+        "CIFS",
+        "file share",
+        "SMB",
+        "windows file",
+        "network share",
+        "shared folder",
+        "access control",
+        "ACL"
+      ],
+      "method": "PATCH",
+      "path": "/api/protocols/cifs/shares/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Update a CIFS share.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "cifs_share",
+      "keywords": [
+        "SMB share",
+        "Windows share",
+        "CIFS",
+        "file share",
+        "SMB",
+        "windows file",
+        "network share",
+        "shared folder",
+        "access control",
+        "ACL"
+      ],
+      "method": "DELETE",
+      "path": "/api/protocols/cifs/shares/{svm.uuid}/{name}",
+      "pathParams": ["svm.uuid", "name"],
+      "description": "Delete a CIFS share.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/nfs/export-policies",
+      "pathParams": [],
+      "description": "List all NFS export policies.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "POST",
+      "path": "/api/protocols/nfs/export-policies",
+      "pathParams": [],
+      "description": "Create an NFS export policy.",
+      "hint": null,
+      "body": {
+        "name": "export1",
+        "svm": {
+          "name": "<svm>"
+        }
+      }
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/nfs/export-policies/{id}",
+      "pathParams": ["id"],
+      "description": "Get an export policy by ID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "PATCH",
+      "path": "/api/protocols/nfs/export-policies/{id}",
+      "pathParams": ["id"],
+      "description": "Update an export policy.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "DELETE",
+      "path": "/api/protocols/nfs/export-policies/{id}",
+      "pathParams": ["id"],
+      "description": "Delete an export policy.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/nfs/export-policies/{policy.id}/rules",
+      "pathParams": ["policy.id"],
+      "description": "List export policy rules.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "POST",
+      "path": "/api/protocols/nfs/export-policies/{policy.id}/rules",
+      "pathParams": ["policy.id"],
+      "description": "Create an export policy rule. Client match field is \"match\" (NOT \"address\" or \"host\"). Example clients entry: { \"match\": \"0.0.0.0/0\" }. ro_rule/rw_rule/superuser are arrays of security types (e.g. [\"any\"], [\"sys\"], [\"krb5\"]).",
+      "hint": "Client match field is 'match' (NOT 'address' or 'host'). Example: { \"clients\": [{ \"match\": \"0.0.0.0/0\" }], \"ro_rule\": [\"any\"], \"rw_rule\": [\"any\"] }. ro_rule/rw_rule/superuser are arrays of security types.",
+      "body": {
+        "clients": [
+          {
+            "match": "0.0.0.0/0"
+          }
+        ],
+        "ro_rule": ["any"],
+        "rw_rule": ["any"],
+        "superuser": ["any"]
+      }
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/nfs/export-policies/{policy.id}/rules/{index}",
+      "pathParams": ["policy.id", "index"],
+      "description": "Get an export policy rule.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "PATCH",
+      "path": "/api/protocols/nfs/export-policies/{policy.id}/rules/{index}",
+      "pathParams": ["policy.id", "index"],
+      "description": "Update an export policy rule.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "export_policy",
+      "keywords": [
+        "NFS export",
+        "NFS access",
+        "export rules",
+        "NFS share",
+        "unix share",
+        "linux share",
+        "network file system",
+        "export rule",
+        "client match",
+        "ro rule",
+        "rw rule",
+        "superuser",
+        "kerberos"
+      ],
+      "method": "DELETE",
+      "path": "/api/protocols/nfs/export-policies/{policy.id}/rules/{index}",
+      "pathParams": ["policy.id", "index"],
+      "description": "Delete an export policy rule.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "igroup",
+      "keywords": [
+        "initiator group",
+        "LUN mapping",
+        "SAN host",
+        "IQN",
+        "WWPN",
+        "host access",
+        "iscsi initiator",
+        "fibre channel initiator",
+        "host map",
+        "LUN mask"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/san/igroups",
+      "pathParams": [],
+      "description": "List all initiator groups.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "igroup",
+      "keywords": [
+        "initiator group",
+        "LUN mapping",
+        "SAN host",
+        "IQN",
+        "WWPN",
+        "host access",
+        "iscsi initiator",
+        "fibre channel initiator",
+        "host map",
+        "LUN mask"
+      ],
+      "method": "POST",
+      "path": "/api/protocols/san/igroups",
+      "pathParams": [],
+      "description": "Create an initiator group. Requires name, svm, os_type (linux/windows/vmware). initiators[].name takes IQN (iSCSI) or WWPN (FC).",
+      "hint": "os_type is required (linux, windows, vmware, etc.). initiators[].name takes IQN (iSCSI) or WWPN (FC) values.",
+      "body": {
+        "name": "igroup1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "os_type": "linux",
+        "protocol": "iscsi",
+        "initiators": [
+          {
+            "name": "<iqn-or-wwn>"
+          }
+        ]
+      }
+    },
+    {
+      "resource": "igroup",
+      "keywords": [
+        "initiator group",
+        "LUN mapping",
+        "SAN host",
+        "IQN",
+        "WWPN",
+        "host access",
+        "iscsi initiator",
+        "fibre channel initiator",
+        "host map",
+        "LUN mask"
+      ],
+      "method": "GET",
+      "path": "/api/protocols/san/igroups/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get an igroup by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "igroup",
+      "keywords": [
+        "initiator group",
+        "LUN mapping",
+        "SAN host",
+        "IQN",
+        "WWPN",
+        "host access",
+        "iscsi initiator",
+        "fibre channel initiator",
+        "host map",
+        "LUN mask"
+      ],
+      "method": "PATCH",
+      "path": "/api/protocols/san/igroups/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update an igroup.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "igroup",
+      "keywords": [
+        "initiator group",
+        "LUN mapping",
+        "SAN host",
+        "IQN",
+        "WWPN",
+        "host access",
+        "iscsi initiator",
+        "fibre channel initiator",
+        "host map",
+        "LUN mask"
+      ],
+      "method": "DELETE",
+      "path": "/api/protocols/san/igroups/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete an igroup.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapmirror_policy",
+      "keywords": [
+        "replication policy",
+        "mirror policy",
+        "transfer schedule",
+        "async policy",
+        "sync policy",
+        "continuous policy",
+        "RPO"
+      ],
+      "method": "GET",
+      "path": "/api/snapmirror/policies",
+      "pathParams": [],
+      "description": "List all SnapMirror policies.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapmirror_policy",
+      "keywords": [
+        "replication policy",
+        "mirror policy",
+        "transfer schedule",
+        "async policy",
+        "sync policy",
+        "continuous policy",
+        "RPO"
+      ],
+      "method": "POST",
+      "path": "/api/snapmirror/policies",
+      "pathParams": [],
+      "description": "Create a SnapMirror policy. Body uses \"retention\" array (NOT \"rules\"). Each retention entry: { \"label\": \"<label>\", \"count\": <n> }. \"type\" is one of: async, sync, continuous.",
+      "hint": "The 'retention' field is an array of rules (NOT 'rules'). Each entry: { \"label\": \"<label>\", \"count\": <n> }. 'type' is one of: async, sync, continuous.",
+      "body": {
+        "name": "policy1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "type": "async",
+        "retention": [
+          {
+            "label": "daily",
+            "count": 7
+          }
+        ]
+      }
+    },
+    {
+      "resource": "snapmirror_policy",
+      "keywords": [
+        "replication policy",
+        "mirror policy",
+        "transfer schedule",
+        "async policy",
+        "sync policy",
+        "continuous policy",
+        "RPO"
+      ],
+      "method": "GET",
+      "path": "/api/snapmirror/policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a SnapMirror policy by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapmirror_policy",
+      "keywords": [
+        "replication policy",
+        "mirror policy",
+        "transfer schedule",
+        "async policy",
+        "sync policy",
+        "continuous policy",
+        "RPO"
+      ],
+      "method": "PATCH",
+      "path": "/api/snapmirror/policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a SnapMirror policy.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "snapmirror_policy",
+      "keywords": [
+        "replication policy",
+        "mirror policy",
+        "transfer schedule",
+        "async policy",
+        "sync policy",
+        "continuous policy",
+        "RPO"
+      ],
+      "method": "DELETE",
+      "path": "/api/snapmirror/policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a SnapMirror policy.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapmirror",
+      "keywords": [
+        "replication",
+        "mirror",
+        "disaster recovery",
+        "DR",
+        "replicate",
+        "data protection",
+        "DP",
+        "async mirror",
+        "cross-region",
+        "failover",
+        "resync",
+        "transfer",
+        "vault",
+        "baseline"
+      ],
+      "method": "GET",
+      "path": "/api/snapmirror/relationships",
+      "pathParams": [],
+      "description": "List all SnapMirror relationships.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapmirror",
+      "keywords": [
+        "replication",
+        "mirror",
+        "disaster recovery",
+        "DR",
+        "replicate",
+        "data protection",
+        "DP",
+        "async mirror",
+        "cross-region",
+        "failover",
+        "resync",
+        "transfer",
+        "vault",
+        "baseline"
+      ],
+      "method": "POST",
+      "path": "/api/snapmirror/relationships",
+      "pathParams": [],
+      "description": "Create a SnapMirror relationship. Pre-requisites for cross-cluster replication: (1) GET /api/cluster on both pools to get cluster name/UUID, (2) create cluster peering via POST /api/cluster/peers, (3) create SVM peering via POST /api/svm/peers, (4) ensure destination volume exists as type DP.",
+      "hint": "Prerequisites: 1) cluster_peer must exist between source and destination pools, 2) svm_peer_permission must be created on destination, 3) svm_peer must be established. Returns async job. Poll with ontap_job_get.",
+      "body": {
+        "source": {
+          "path": "<svm>:<vol>"
+        },
+        "destination": {
+          "path": "<dest-svm>:<dest-vol>"
+        },
+        "policy": {
+          "name": "MirrorAllSnapshots"
+        }
+      }
+    },
+    {
+      "resource": "snapmirror",
+      "keywords": [
+        "replication",
+        "mirror",
+        "disaster recovery",
+        "DR",
+        "replicate",
+        "data protection",
+        "DP",
+        "async mirror",
+        "cross-region",
+        "failover",
+        "resync",
+        "transfer",
+        "vault",
+        "baseline"
+      ],
+      "method": "GET",
+      "path": "/api/snapmirror/relationships/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a SnapMirror relationship by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapmirror",
+      "keywords": [
+        "replication",
+        "mirror",
+        "disaster recovery",
+        "DR",
+        "replicate",
+        "data protection",
+        "DP",
+        "async mirror",
+        "cross-region",
+        "failover",
+        "resync",
+        "transfer",
+        "vault",
+        "baseline"
+      ],
+      "method": "PATCH",
+      "path": "/api/snapmirror/relationships/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a SnapMirror relationship.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "snapmirror",
+      "keywords": [
+        "replication",
+        "mirror",
+        "disaster recovery",
+        "DR",
+        "replicate",
+        "data protection",
+        "DP",
+        "async mirror",
+        "cross-region",
+        "failover",
+        "resync",
+        "transfer",
+        "vault",
+        "baseline"
+      ],
+      "method": "DELETE",
+      "path": "/api/snapmirror/relationships/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a SnapMirror relationship.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "flexcache",
+      "keywords": [
+        "cache",
+        "read acceleration",
+        "hot data",
+        "remote cache",
+        "caching volume",
+        "origin volume",
+        "low latency read"
+      ],
+      "method": "GET",
+      "path": "/api/storage/flexcache/flexcaches",
+      "pathParams": [],
+      "description": "List FlexCache volumes.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "flexcache",
+      "keywords": [
+        "cache",
+        "read acceleration",
+        "hot data",
+        "remote cache",
+        "caching volume",
+        "origin volume",
+        "low latency read"
+      ],
+      "method": "POST",
+      "path": "/api/storage/flexcache/flexcaches",
+      "pathParams": [],
+      "description": "Create a FlexCache volume. Body requires name, svm, origins (array of { volume: { name }, svm: { name } }), and optionally size.",
+      "hint": "Origins is an array of { volume: { name }, svm: { name } }. Returns async job. Poll with ontap_job_get.",
+      "body": {
+        "name": "cache1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "origins": [
+          {
+            "volume": {
+              "name": "<origin-vol>"
+            },
+            "svm": {
+              "name": "<origin-svm>"
+            }
+          }
+        ],
+        "size": "1GB"
+      }
+    },
+    {
+      "resource": "flexcache",
+      "keywords": [
+        "cache",
+        "read acceleration",
+        "hot data",
+        "remote cache",
+        "caching volume",
+        "origin volume",
+        "low latency read"
+      ],
+      "method": "GET",
+      "path": "/api/storage/flexcache/flexcaches/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a FlexCache volume by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "flexcache",
+      "keywords": [
+        "cache",
+        "read acceleration",
+        "hot data",
+        "remote cache",
+        "caching volume",
+        "origin volume",
+        "low latency read"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/flexcache/flexcaches/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a FlexCache volume.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "flexcache",
+      "keywords": [
+        "cache",
+        "read acceleration",
+        "hot data",
+        "remote cache",
+        "caching volume",
+        "origin volume",
+        "low latency read"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/flexcache/flexcaches/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a FlexCache volume.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "lun",
+      "keywords": [
+        "logical unit",
+        "block storage",
+        "san",
+        "iscsi",
+        "fibre channel",
+        "FC",
+        "block device",
+        "block volume",
+        "disk image",
+        "mapped",
+        "serial number"
+      ],
+      "method": "GET",
+      "path": "/api/storage/luns",
+      "pathParams": [],
+      "description": "List all LUNs.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "lun",
+      "keywords": [
+        "logical unit",
+        "block storage",
+        "san",
+        "iscsi",
+        "fibre channel",
+        "FC",
+        "block device",
+        "block volume",
+        "disk image",
+        "mapped",
+        "serial number"
+      ],
+      "method": "POST",
+      "path": "/api/storage/luns",
+      "pathParams": [],
+      "description": "Create a LUN. Size is specified as \"space.size\" (NOT top-level \"size\" — that is for volumes). Requires name, svm, location.volume, os_type, space.size.",
+      "hint": "Returns async job. Poll with ontap_job_get. LUN size uses 'space.size', NOT top-level 'size'.",
+      "body": {
+        "name": "/vol/<vol>/lun1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "location": {
+          "volume": {
+            "name": "<vol>"
+          }
+        },
+        "os_type": "linux",
+        "space": {
+          "size": "1GB"
+        }
+      }
+    },
+    {
+      "resource": "lun",
+      "keywords": [
+        "logical unit",
+        "block storage",
+        "san",
+        "iscsi",
+        "fibre channel",
+        "FC",
+        "block device",
+        "block volume",
+        "disk image",
+        "mapped",
+        "serial number"
+      ],
+      "method": "GET",
+      "path": "/api/storage/luns/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a LUN by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "lun",
+      "keywords": [
+        "logical unit",
+        "block storage",
+        "san",
+        "iscsi",
+        "fibre channel",
+        "FC",
+        "block device",
+        "block volume",
+        "disk image",
+        "mapped",
+        "serial number"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/luns/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a LUN.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "lun",
+      "keywords": [
+        "logical unit",
+        "block storage",
+        "san",
+        "iscsi",
+        "fibre channel",
+        "FC",
+        "block device",
+        "block volume",
+        "disk image",
+        "mapped",
+        "serial number"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/luns/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a LUN.",
+      "hint": "May return async job. Poll with ontap_job_get if job UUID present.",
+      "body": null
+    },
+    {
+      "resource": "qos_policy",
+      "keywords": [
+        "quality of service",
+        "throughput",
+        "IOPS",
+        "bandwidth",
+        "rate limit",
+        "performance",
+        "throttle",
+        "latency",
+        "SLA",
+        "service level",
+        "max throughput",
+        "min throughput"
+      ],
+      "method": "GET",
+      "path": "/api/storage/qos/policies",
+      "pathParams": [],
+      "description": "List all QoS policies.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "qos_policy",
+      "keywords": [
+        "quality of service",
+        "throughput",
+        "IOPS",
+        "bandwidth",
+        "rate limit",
+        "performance",
+        "throttle",
+        "latency",
+        "SLA",
+        "service level",
+        "max throughput",
+        "min throughput"
+      ],
+      "method": "POST",
+      "path": "/api/storage/qos/policies",
+      "pathParams": [],
+      "description": "Create a QoS policy.",
+      "hint": "Use 'fixed' for fixed QoS or 'adaptive' for adaptive QoS — they are mutually exclusive. Returns async job.",
+      "body": {
+        "name": "qos1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "fixed": {
+          "max_throughput_iops": 1000
+        }
+      }
+    },
+    {
+      "resource": "qos_policy",
+      "keywords": [
+        "quality of service",
+        "throughput",
+        "IOPS",
+        "bandwidth",
+        "rate limit",
+        "performance",
+        "throttle",
+        "latency",
+        "SLA",
+        "service level",
+        "max throughput",
+        "min throughput"
+      ],
+      "method": "GET",
+      "path": "/api/storage/qos/policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a QoS policy by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "qos_policy",
+      "keywords": [
+        "quality of service",
+        "throughput",
+        "IOPS",
+        "bandwidth",
+        "rate limit",
+        "performance",
+        "throttle",
+        "latency",
+        "SLA",
+        "service level",
+        "max throughput",
+        "min throughput"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/qos/policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a QoS policy.",
+      "hint": null,
+      "body": {
+        "fixed": {
+          "max_throughput_iops": 2000
+        }
+      }
+    },
+    {
+      "resource": "qos_policy",
+      "keywords": [
+        "quality of service",
+        "throughput",
+        "IOPS",
+        "bandwidth",
+        "rate limit",
+        "performance",
+        "throttle",
+        "latency",
+        "SLA",
+        "service level",
+        "max throughput",
+        "min throughput"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/qos/policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a QoS policy.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "qtree",
+      "keywords": ["directory quota", "subdirectory", "security style", "unix permissions"],
+      "method": "GET",
+      "path": "/api/storage/qtrees",
+      "pathParams": [],
+      "description": "List all qtrees.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "qtree",
+      "keywords": ["directory quota", "subdirectory", "security style", "unix permissions"],
+      "method": "POST",
+      "path": "/api/storage/qtrees",
+      "pathParams": [],
+      "description": "Create a qtree.",
+      "hint": null,
+      "body": {
+        "name": "qtree1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "volume": {
+          "name": "<vol>"
+        }
+      }
+    },
+    {
+      "resource": "qtree",
+      "keywords": ["directory quota", "subdirectory", "security style", "unix permissions"],
+      "method": "GET",
+      "path": "/api/storage/qtrees/{volume.uuid}/{id}",
+      "pathParams": ["volume.uuid", "id"],
+      "description": "Get a qtree by volume UUID and qtree ID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "qtree",
+      "keywords": ["directory quota", "subdirectory", "security style", "unix permissions"],
+      "method": "PATCH",
+      "path": "/api/storage/qtrees/{volume.uuid}/{id}",
+      "pathParams": ["volume.uuid", "id"],
+      "description": "Update a qtree.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "qtree",
+      "keywords": ["directory quota", "subdirectory", "security style", "unix permissions"],
+      "method": "DELETE",
+      "path": "/api/storage/qtrees/{volume.uuid}/{id}",
+      "pathParams": ["volume.uuid", "id"],
+      "description": "Delete a qtree.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "quota_rule",
+      "keywords": [
+        "disk quota",
+        "space limit",
+        "file limit",
+        "usage limit",
+        "hard limit",
+        "soft limit",
+        "user quota",
+        "group quota",
+        "tree quota"
+      ],
+      "method": "GET",
+      "path": "/api/storage/quota/rules",
+      "pathParams": [],
+      "description": "List all quota rules.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "quota_rule",
+      "keywords": [
+        "disk quota",
+        "space limit",
+        "file limit",
+        "usage limit",
+        "hard limit",
+        "soft limit",
+        "user quota",
+        "group quota",
+        "tree quota"
+      ],
+      "method": "POST",
+      "path": "/api/storage/quota/rules",
+      "pathParams": [],
+      "description": "Create a quota rule.",
+      "hint": null,
+      "body": {
+        "svm": {
+          "name": "<svm>"
+        },
+        "volume": {
+          "name": "<vol>"
+        },
+        "type": "tree",
+        "qtree": {
+          "name": "<qtree>"
+        },
+        "space": {
+          "hard_limit": "10GB"
+        }
+      }
+    },
+    {
+      "resource": "quota_rule",
+      "keywords": [
+        "disk quota",
+        "space limit",
+        "file limit",
+        "usage limit",
+        "hard limit",
+        "soft limit",
+        "user quota",
+        "group quota",
+        "tree quota"
+      ],
+      "method": "GET",
+      "path": "/api/storage/quota/rules/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a quota rule by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "quota_rule",
+      "keywords": [
+        "disk quota",
+        "space limit",
+        "file limit",
+        "usage limit",
+        "hard limit",
+        "soft limit",
+        "user quota",
+        "group quota",
+        "tree quota"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/quota/rules/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a quota rule.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "quota_rule",
+      "keywords": [
+        "disk quota",
+        "space limit",
+        "file limit",
+        "usage limit",
+        "hard limit",
+        "soft limit",
+        "user quota",
+        "group quota",
+        "tree quota"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/quota/rules/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a quota rule.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snaplock",
+      "keywords": [
+        "WORM",
+        "compliance",
+        "immutable",
+        "retention",
+        "tamper proof",
+        "write once read many",
+        "regulatory",
+        "compliance clock",
+        "enterprise lock",
+        "archive"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/compliance-clocks",
+      "pathParams": [],
+      "description": "List SnapLock compliance clocks.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snaplock",
+      "keywords": [
+        "WORM",
+        "compliance",
+        "immutable",
+        "retention",
+        "tamper proof",
+        "write once read many",
+        "regulatory",
+        "compliance clock",
+        "enterprise lock",
+        "archive"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/compliance-clocks/{node.uuid}",
+      "pathParams": ["node.uuid"],
+      "description": "Get a compliance clock by node UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ebr_operation",
+      "keywords": [
+        "EBR apply",
+        "retention operation",
+        "event retention apply",
+        "trigger retention"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/event-retention/operations",
+      "pathParams": [],
+      "description": "List all EBR operations.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ebr_operation",
+      "keywords": [
+        "EBR apply",
+        "retention operation",
+        "event retention apply",
+        "trigger retention"
+      ],
+      "method": "POST",
+      "path": "/api/storage/snaplock/event-retention/operations",
+      "pathParams": [],
+      "description": "Start an EBR operation.",
+      "hint": null,
+      "body": {
+        "path": "/dir/files",
+        "policy": {
+          "name": "<ebr-policy>"
+        },
+        "volume": {
+          "name": "<vol>"
+        }
+      }
+    },
+    {
+      "resource": "ebr_operation",
+      "keywords": [
+        "EBR apply",
+        "retention operation",
+        "event retention apply",
+        "trigger retention"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/event-retention/operations/{id}",
+      "pathParams": ["id"],
+      "description": "Get an EBR operation by ID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ebr_operation",
+      "keywords": [
+        "EBR apply",
+        "retention operation",
+        "event retention apply",
+        "trigger retention"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/snaplock/event-retention/operations/{id}",
+      "pathParams": ["id"],
+      "description": "Abort an EBR operation.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ebr_policy",
+      "keywords": [
+        "event based retention",
+        "EBR",
+        "retention policy",
+        "auto retain",
+        "event trigger",
+        "retain on event"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/event-retention/policies",
+      "pathParams": [],
+      "description": "List all EBR policies.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ebr_policy",
+      "keywords": [
+        "event based retention",
+        "EBR",
+        "retention policy",
+        "auto retain",
+        "event trigger",
+        "retain on event"
+      ],
+      "method": "POST",
+      "path": "/api/storage/snaplock/event-retention/policies",
+      "pathParams": [],
+      "description": "Create an EBR policy.",
+      "hint": null,
+      "body": {
+        "name": "policy1",
+        "retention_period": "P10Y"
+      }
+    },
+    {
+      "resource": "ebr_policy",
+      "keywords": [
+        "event based retention",
+        "EBR",
+        "retention policy",
+        "auto retain",
+        "event trigger",
+        "retain on event"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/event-retention/policies/{name}",
+      "pathParams": ["name"],
+      "description": "Get an EBR policy by name.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "ebr_policy",
+      "keywords": [
+        "event based retention",
+        "EBR",
+        "retention policy",
+        "auto retain",
+        "event trigger",
+        "retain on event"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/snaplock/event-retention/policies/{name}",
+      "pathParams": ["name"],
+      "description": "Update an EBR policy.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "ebr_policy",
+      "keywords": [
+        "event based retention",
+        "EBR",
+        "retention policy",
+        "auto retain",
+        "event trigger",
+        "retain on event"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/snaplock/event-retention/policies/{name}",
+      "pathParams": ["name"],
+      "description": "Delete an EBR policy.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snaplock",
+      "keywords": [
+        "WORM",
+        "compliance",
+        "immutable",
+        "retention",
+        "tamper proof",
+        "write once read many",
+        "regulatory",
+        "compliance clock",
+        "enterprise lock",
+        "archive"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/snaplock/file/{volume.uuid}/{path}",
+      "pathParams": ["volume.uuid", "path"],
+      "description": "Privileged delete of an unexpired WORM file.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/litigations",
+      "pathParams": [],
+      "description": "List all SnapLock litigations (legal holds).",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "POST",
+      "path": "/api/storage/snaplock/litigations",
+      "pathParams": [],
+      "description": "Begin a legal hold on a SnapLock volume path. Body field is \"name\" (NOT \"litigation_name\"). Requires name, path, and volume.",
+      "hint": "Field is 'name' (NOT 'litigation_name'). Provide name, path, and volume.",
+      "body": {
+        "name": "case-001",
+        "path": "/dir/files",
+        "volume": {
+          "name": "<vol>"
+        }
+      }
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/litigations/{id}",
+      "pathParams": ["id"],
+      "description": "Get a litigation by ID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/snaplock/litigations/{id}",
+      "pathParams": ["id"],
+      "description": "End a litigation (remove legal hold).",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/litigations/{litigation.id}/operations",
+      "pathParams": ["litigation.id"],
+      "description": "List operations for a litigation.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "POST",
+      "path": "/api/storage/snaplock/litigations/{litigation.id}/operations",
+      "pathParams": ["litigation.id"],
+      "description": "Create a litigation operation (add/remove hold on path).",
+      "hint": null,
+      "body": {
+        "type": "begin",
+        "path": "/dir/files"
+      }
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snaplock/litigations/{litigation.id}/operations/{id}",
+      "pathParams": ["litigation.id", "id"],
+      "description": "Get a litigation operation by ID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "litigation",
+      "keywords": [
+        "legal hold",
+        "WORM hold",
+        "compliance hold",
+        "e-discovery",
+        "litigation hold",
+        "preserve evidence",
+        "regulatory hold",
+        "audit trail"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/snaplock/litigations/{litigation.id}/operations/{id}",
+      "pathParams": ["litigation.id", "id"],
+      "description": "Abort a litigation operation.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapshot_policy",
+      "keywords": [
+        "snapshot schedule",
+        "automated snapshot",
+        "scheduled backup",
+        "retention policy",
+        "auto snap",
+        "copies",
+        "daily",
+        "hourly",
+        "weekly"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snapshot-policies",
+      "pathParams": [],
+      "description": "List all snapshot policies.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapshot_policy",
+      "keywords": [
+        "snapshot schedule",
+        "automated snapshot",
+        "scheduled backup",
+        "retention policy",
+        "auto snap",
+        "copies",
+        "daily",
+        "hourly",
+        "weekly"
+      ],
+      "method": "POST",
+      "path": "/api/storage/snapshot-policies",
+      "pathParams": [],
+      "description": "Create a snapshot policy. Body uses \"copies\" array (NOT \"schedules\"). Each copy: { \"schedule\": { \"name\": \"<schedule-name>\" }, \"count\": <n> }. Schedule name must reference an existing schedule (e.g. \"daily\", \"hourly\", \"weekly\") — list with GET /api/cluster/schedules or create custom ones first.",
+      "hint": "Body: { \"name\": \"<name>\", \"enabled\": true, \"copies\": [{ \"schedule\": { \"name\": \"daily\" }, \"count\": 10 }], \"svm\": { \"name\": \"<svm>\" } }. The field is 'copies', NOT 'schedules'. Schedule name must be an existing schedule — use GET /api/cluster/schedules to list available ones.",
+      "body": {
+        "name": "policy1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "copies": [
+          {
+            "count": 7,
+            "schedule": {
+              "name": "daily"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": "snapshot_policy",
+      "keywords": [
+        "snapshot schedule",
+        "automated snapshot",
+        "scheduled backup",
+        "retention policy",
+        "auto snap",
+        "copies",
+        "daily",
+        "hourly",
+        "weekly"
+      ],
+      "method": "GET",
+      "path": "/api/storage/snapshot-policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a snapshot policy by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapshot_policy",
+      "keywords": [
+        "snapshot schedule",
+        "automated snapshot",
+        "scheduled backup",
+        "retention policy",
+        "auto snap",
+        "copies",
+        "daily",
+        "hourly",
+        "weekly"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/snapshot-policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a snapshot policy.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "snapshot_policy",
+      "keywords": [
+        "snapshot schedule",
+        "automated snapshot",
+        "scheduled backup",
+        "retention policy",
+        "auto snap",
+        "copies",
+        "daily",
+        "hourly",
+        "weekly"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/snapshot-policies/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a snapshot policy.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "volume",
+      "keywords": [
+        "flexvol",
+        "nas",
+        "san",
+        "disk",
+        "capacity",
+        "resize",
+        "grow",
+        "shrink",
+        "data store",
+        "provision",
+        "junction path",
+        "mount",
+        "tiering",
+        "efficiency",
+        "dedup",
+        "compression"
+      ],
+      "method": "GET",
+      "path": "/api/storage/volumes",
+      "pathParams": [],
+      "description": "List all volumes.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "volume",
+      "keywords": [
+        "flexvol",
+        "nas",
+        "san",
+        "disk",
+        "capacity",
+        "resize",
+        "grow",
+        "shrink",
+        "data store",
+        "provision",
+        "junction path",
+        "mount",
+        "tiering",
+        "efficiency",
+        "dedup",
+        "compression"
+      ],
+      "method": "POST",
+      "path": "/api/storage/volumes",
+      "pathParams": [],
+      "description": "Create a volume. Returns async job.",
+      "hint": "Returns async job. Poll with ontap_job_get. Get SVM/aggregate from ontap_svm_list first.",
+      "body": {
+        "name": "vol1",
+        "svm": {
+          "name": "<svm>"
+        },
+        "aggregates": [
+          {
+            "name": "<aggr>"
+          }
+        ],
+        "size": "2GB",
+        "nas": {
+          "path": "/vol1"
+        }
+      }
+    },
+    {
+      "resource": "volume",
+      "keywords": [
+        "flexvol",
+        "nas",
+        "san",
+        "disk",
+        "capacity",
+        "resize",
+        "grow",
+        "shrink",
+        "data store",
+        "provision",
+        "junction path",
+        "mount",
+        "tiering",
+        "efficiency",
+        "dedup",
+        "compression"
+      ],
+      "method": "GET",
+      "path": "/api/storage/volumes/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get a volume by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "volume",
+      "keywords": [
+        "flexvol",
+        "nas",
+        "san",
+        "disk",
+        "capacity",
+        "resize",
+        "grow",
+        "shrink",
+        "data store",
+        "provision",
+        "junction path",
+        "mount",
+        "tiering",
+        "efficiency",
+        "dedup",
+        "compression"
+      ],
+      "method": "PATCH",
+      "path": "/api/storage/volumes/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update a volume.",
+      "hint": "Returns async job. Poll with ontap_job_get.",
+      "body": {}
+    },
+    {
+      "resource": "volume",
+      "keywords": [
+        "flexvol",
+        "nas",
+        "san",
+        "disk",
+        "capacity",
+        "resize",
+        "grow",
+        "shrink",
+        "data store",
+        "provision",
+        "junction path",
+        "mount",
+        "tiering",
+        "efficiency",
+        "dedup",
+        "compression"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/volumes/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete a volume.",
+      "hint": "Returns async job. Poll with ontap_job_get.",
+      "body": null
+    },
+    {
+      "resource": "snapshot",
+      "keywords": [
+        "point in time",
+        "restore",
+        "rollback",
+        "recovery point",
+        "backup copy",
+        "snap",
+        "clone source",
+        "revert"
+      ],
+      "method": "GET",
+      "path": "/api/storage/volumes/{volume.uuid}/snapshots",
+      "pathParams": ["volume.uuid"],
+      "description": "List snapshots for a volume.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapshot",
+      "keywords": [
+        "point in time",
+        "restore",
+        "rollback",
+        "recovery point",
+        "backup copy",
+        "snap",
+        "clone source",
+        "revert"
+      ],
+      "method": "POST",
+      "path": "/api/storage/volumes/{volume.uuid}/snapshots",
+      "pathParams": ["volume.uuid"],
+      "description": "Create a snapshot.",
+      "hint": "Returns async job. Poll with ontap_job_get.",
+      "body": {
+        "name": "snap1"
+      }
+    },
+    {
+      "resource": "snapshot",
+      "keywords": [
+        "point in time",
+        "restore",
+        "rollback",
+        "recovery point",
+        "backup copy",
+        "snap",
+        "clone source",
+        "revert"
+      ],
+      "method": "GET",
+      "path": "/api/storage/volumes/{volume.uuid}/snapshots/{uuid}",
+      "pathParams": ["volume.uuid", "uuid"],
+      "description": "Get a snapshot by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "snapshot",
+      "keywords": [
+        "point in time",
+        "restore",
+        "rollback",
+        "recovery point",
+        "backup copy",
+        "snap",
+        "clone source",
+        "revert"
+      ],
+      "method": "DELETE",
+      "path": "/api/storage/volumes/{volume.uuid}/snapshots/{uuid}",
+      "pathParams": ["volume.uuid", "uuid"],
+      "description": "Delete a snapshot.",
+      "hint": "Returns async job. Poll with ontap_job_get.",
+      "body": null
+    },
+    {
+      "resource": "svm_peer_permission",
+      "keywords": [
+        "SVM peer permission",
+        "peer authorization",
+        "SnapMirror prerequisite",
+        "peer auth",
+        "authorize peering"
+      ],
+      "method": "GET",
+      "path": "/api/svm/peer-permissions",
+      "pathParams": [],
+      "description": "List all SVM peer permissions.",
+      "hint": "Peer permissions control which remote SVMs are allowed to peer. Required for SnapMirror.",
+      "body": null
+    },
+    {
+      "resource": "svm_peer_permission",
+      "keywords": [
+        "SVM peer permission",
+        "peer authorization",
+        "SnapMirror prerequisite",
+        "peer auth",
+        "authorize peering"
+      ],
+      "method": "POST",
+      "path": "/api/svm/peer-permissions",
+      "pathParams": [],
+      "description": "Create an SVM peer permission. Authorizes a remote cluster to peer with a local SVM.",
+      "hint": "Must be created on the destination cluster before the source can initiate SVM peering. Use cluster_peer UUID from /api/cluster/peers.",
+      "body": {
+        "svm": {
+          "name": "<local-svm>"
+        },
+        "cluster_peer": {
+          "uuid": "<cluster-peer-uuid>"
+        },
+        "applications": ["snapmirror"]
+      }
+    },
+    {
+      "resource": "svm_peer_permission",
+      "keywords": [
+        "SVM peer permission",
+        "peer authorization",
+        "SnapMirror prerequisite",
+        "peer auth",
+        "authorize peering"
+      ],
+      "method": "GET",
+      "path": "/api/svm/peer-permissions/{cluster_peer.uuid}/{svm.uuid}",
+      "pathParams": ["cluster_peer.uuid", "svm.uuid"],
+      "description": "Get an SVM peer permission.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "svm_peer_permission",
+      "keywords": [
+        "SVM peer permission",
+        "peer authorization",
+        "SnapMirror prerequisite",
+        "peer auth",
+        "authorize peering"
+      ],
+      "method": "PATCH",
+      "path": "/api/svm/peer-permissions/{cluster_peer.uuid}/{svm.uuid}",
+      "pathParams": ["cluster_peer.uuid", "svm.uuid"],
+      "description": "Update an SVM peer permission.",
+      "hint": null,
+      "body": {}
+    },
+    {
+      "resource": "svm_peer_permission",
+      "keywords": [
+        "SVM peer permission",
+        "peer authorization",
+        "SnapMirror prerequisite",
+        "peer auth",
+        "authorize peering"
+      ],
+      "method": "DELETE",
+      "path": "/api/svm/peer-permissions/{cluster_peer.uuid}/{svm.uuid}",
+      "pathParams": ["cluster_peer.uuid", "svm.uuid"],
+      "description": "Delete an SVM peer permission.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "svm_peer",
+      "keywords": [
+        "SVM peering",
+        "vserver peer",
+        "SnapMirror prerequisite",
+        "cross-SVM",
+        "cross-vserver",
+        "SVM relationship"
+      ],
+      "method": "GET",
+      "path": "/api/svm/peers",
+      "pathParams": [],
+      "description": "List all SVM peer relationships.",
+      "hint": "Check existing SVM peering before creating SnapMirror relationships.",
+      "body": null
+    },
+    {
+      "resource": "svm_peer",
+      "keywords": [
+        "SVM peering",
+        "vserver peer",
+        "SnapMirror prerequisite",
+        "cross-SVM",
+        "cross-vserver",
+        "SVM relationship"
+      ],
+      "method": "POST",
+      "path": "/api/svm/peers",
+      "pathParams": [],
+      "description": "Create an SVM peer relationship. Required for SnapMirror between SVMs on different clusters.",
+      "hint": "Cluster peering must exist first. Create on the source cluster, then accept on the destination.",
+      "body": {
+        "svm": {
+          "name": "<local-svm>"
+        },
+        "peer": {
+          "svm": {
+            "name": "<remote-svm>"
+          },
+          "cluster": {
+            "name": "<remote-cluster>"
+          }
+        },
+        "applications": ["snapmirror"]
+      }
+    },
+    {
+      "resource": "svm_peer",
+      "keywords": [
+        "SVM peering",
+        "vserver peer",
+        "SnapMirror prerequisite",
+        "cross-SVM",
+        "cross-vserver",
+        "SVM relationship"
+      ],
+      "method": "GET",
+      "path": "/api/svm/peers/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Get an SVM peer relationship by UUID.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "svm_peer",
+      "keywords": [
+        "SVM peering",
+        "vserver peer",
+        "SnapMirror prerequisite",
+        "cross-SVM",
+        "cross-vserver",
+        "SVM relationship"
+      ],
+      "method": "PATCH",
+      "path": "/api/svm/peers/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Update (accept/reject) an SVM peer relationship.",
+      "hint": "Use on the destination cluster to accept a pending peer request: { \"state\": \"peered\" }",
+      "body": {
+        "state": "peered"
+      }
+    },
+    {
+      "resource": "svm_peer",
+      "keywords": [
+        "SVM peering",
+        "vserver peer",
+        "SnapMirror prerequisite",
+        "cross-SVM",
+        "cross-vserver",
+        "SVM relationship"
+      ],
+      "method": "DELETE",
+      "path": "/api/svm/peers/{uuid}",
+      "pathParams": ["uuid"],
+      "description": "Delete an SVM peer relationship.",
+      "hint": null,
+      "body": null
+    },
+    {
+      "resource": "svm",
+      "keywords": [
+        "storage virtual machine",
+        "vserver",
+        "data SVM",
+        "tenant",
+        "namespace",
+        "aggregate"
+      ],
+      "method": "GET",
+      "path": "/api/svm/svms",
+      "pathParams": [],
+      "description": "List SVMs. Each pool has one SVM and one aggregate.",
+      "hint": "Use ontap_fields=name,aggregates to get SVM and aggregate names. Each pool has one SVM.",
+      "body": null
+    }
+  ]
+}

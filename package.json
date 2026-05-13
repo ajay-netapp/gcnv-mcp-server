@@ -12,6 +12,7 @@
   },
   "files": [
     "build",
+    "src/resources",
     "GEMINI.md",
     "gemini-extension.json",
     "README.md",
